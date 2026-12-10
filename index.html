@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOHNNY GAMES</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif}
+.card{background:#141c2c;border:1px solid #28364c;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#22d3ee}
+.cover{height:145px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.btn{background:linear-gradient(90deg,#0891b2,#6366f1);padding:11px 18px;border-radius:10px;font-weight:bold}
+.category{padding:10px 16px;border:1px solid #334155;border-radius:30px;white-space:nowrap}
+.category.active{background:#155e75;border-color:#22d3ee}
+.gradient{background:linear-gradient(90deg,#22d3ee,#a78bfa);background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+
+<header class="bg-slate-900 border-b border-slate-700 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto p-4 flex justify-between items-center">
+<h1 class="text-2xl font-black gradient">JOHNNY GAMES</h1>
+<div class="flex gap-3 items-center">
+<a href="#games" class="text-sm">เกมทั้งหมด</a>
+<a href="#submit" class="text-sm">ส่งเกม</a>
+<button onclick="language()" class="border rounded-lg px-3 py-2">TH / EN</button>
+</div>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4">
+
+<section class="mt-8 p-8 md:p-14 rounded-3xl" style="background:linear-gradient(120deg,#172554,#312e81,#111827)">
+<p class="text-cyan-300 font-bold">FREE ONLINE GAMES</p>
+<h2 class="text-4xl md:text-6xl font-black mt-4">
+PLAY YOUR NEXT<br><span class="gradient">GAME.</span>
+</h2>
+<p class="text-slate-300 mt-5" id="description">โลกของเกมออนไลน์ เล่นฟรี ไม่ต้องสมัครสมาชิก</p>
+<a href="#games" class="btn inline-block mt-6">▶ เล่นเกมเลย</a>
+</section>
+
+<section class="grid grid-cols-3 gap-3 mt-7">
+<div class="bg-slate-900 p-4 rounded-xl text-center">
+<b class="text-cyan-300 text-xl">FREE</b>
+<p class="text-xs text-slate-400">เล่นฟรี</p>
+</div>
+<div class="bg-slate-900 p-4 rounded-xl text-center">
+<b class="text-purple-400 text-xl">2D / 3D</b>
+<p class="text-xs text-slate-400">เกมทุกประเภท</p>
+</div>
+<div class="bg-slate-900 p-4 rounded-xl text-center">
+<b class="text-cyan-300 text-xl">24/7</b>
+<p class="text-xs text-slate-400">เล่นได้ตลอด</p>
+</div>
+</section>
+
+<section class="mt-10">
+<h2 class="text-2xl font-bold mb-5">🎮 หมวดหมู่เกม</h2>
+<div class="flex gap-2 overflow-x-auto pb-4" id="categories">
+<button class="category active" data-cat="all">ทั้งหมด</button>
+<button class="category" data-cat="racing">🏎️ แข่งรถ</button>
+<button class="category" data-cat="action">🥊 ต่อสู้</button>
+<button class="category" data-cat="shooting">🎯 ยิง</button>
+<button class="category" data-cat="adventure">🗺️ ผจญภัย</button>
+<button class="category" data-cat="sports">⚽ กีฬา</button>
+</div>
+</section>
+
+<section id="games" class="mt-8 mb-16">
+<div class="flex flex-wrap justify-between gap-4 mb-6">
+<h2 class="text-2xl font-bold">🔥 เกมทั้งหมด</h2>
+<input id="search" placeholder="🔍 ค้นหาเกม..." class="bg-slate-900 border border-slate-600 rounded-xl px-4 py-3 text-white">
+</div>
+<div id="gameList" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+<p id="empty" class="hidden text-center p-10 text-slate-400">ไม่พบเกม</p>
+</section>
+
+<section id="submit" class="mb-16 rounded-3xl p-8 text-center" style="background:linear-gradient(120deg,#172554,#312e81)">
+<div class="text-5xl">🚀</div>
+<h2 class="text-3xl font-black mt-4">ส่งเกมของคุณ</h2>
+<p class="text-slate-300 mt-3">คุณเป็นนักพัฒนาเกมใช่ไหม?</p>
+<p class="text-slate-400 text-sm mt-2">ส่งเกมให้ JOHNNY GAMES ตรวจสอบก่อนเผยแพร่</p>
+<button onclick="alert('ระบบส่งเกมจะเปิดใช้งานในขั้นตอนถัดไป')" class="btn mt-6">+ ส่งเกม</button>
+</section>
+
+</main>
+
+<footer class="border-t border-slate-700 p-8 text-center">
+<h2 class="gradient font-black text-xl">JOHNNY GAMES</h2>
+<p class="text-slate-500 text-xs mt-3">© 2026 JOHNNY GAMES</p>
+</footer>
+
+<script>
+const games=[
+{name:"3D Car Racing",cat:"racing",icon:"🏎️",color:"#172554"},
+{name:"Boxing Arena",cat:"action",icon:"🥊",color:"#7f1d1d"},
+{name:"Target Shooter",cat:"shooting",icon:"🎯",color:"#14532d"},
+{name:"Tower Challenge",cat:"adventure",icon:"🏢",color:"#312e81"},
+{name:"Football Stars",cat:"sports",icon:"⚽",color:"#166534"},
+{name:"Speed Racing",cat:"racing",icon:"🚗",color:"#164e63"},
+{name:"Street Fighter",cat:"action",icon:"🥋",color:"#581c87"},
+{name:"Space Battle",cat:"shooting",icon:"🚀",color:"#1e1b4b"}
+];
+
+let selected="all";
+
+function render(){
+const search=document.getElementById("search").value.toLowerCase();
+const list=games.filter(g=>
+(selected==="all"||g.cat===selected)&&g.name.toLowerCase().includes(search)
+);
+document.getElementById("gameList").innerHTML=list.map(g=>`
+<div class="card" onclick="play('${g.name}')">
+<div class="cover" style="background:${g.color}">${g.icon}</div>
+<div class="p-3">
+<h3 class="font-bold">${g.name}</h3>
+<p class="text-xs text-cyan-300 mt-2">▶ PLAY NOW</p>
+</div>
+</div>`).join("");
+document.getElementById("empty").classList.toggle("hidden",list.length>0);
+}
+
+document.querySelectorAll(".category").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+selected=btn.dataset.cat;
+render();
+};
+});
+
+document.getElementById("search").addEventListener("input",render);
+
+function play(name){
+alert("คุณเลือกเกม "+name+"\nระบบเล่นเกมจริงจะเชื่อมในขั้นตอนถัดไป");
+}
+
+let lang="th";
+function language(){
+lang=lang==="th"?"en":"th";
+document.getElementById("description").textContent=
+lang==="th"?"โลกของเกมออนไลน์ เล่นฟรี ไม่ต้องสมัครสมาชิก":"Online games. Play free without registration.";
+}
+
+render();
+</script>
+</body>
+</html>
